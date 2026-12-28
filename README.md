@@ -86,6 +86,13 @@ Prepared data in `data/derived/` are generated and ignored. Historical extracts
 make the normal build independent of local archives and sibling repositories;
 `scripts/import_archived_data.R` can recreate them from the documented originals.
 
+Two tables use different denominators. In July 2017, 20 of the 152 respondents
+who rated the death-panel statement chose the incorrect endpoint. That gives
+13.2% among those who rated it ([belief states](tabs/belief_states.csv)) and
+7.5% among all 267 respondents in the scale arm ([prevalence](tabs/prevalence.csv)).
+The other 115 gave no rating. For the March 2017 item in the paper, everyone
+assigned to either format answered the question.
+
 The earlier [belief-state scoring results](docs/belief_extension_results.md) and
 [historical reconstruction](docs/reconstructed_results.md) remain reproducible.
 Their scoring labels and latent response classes do not identify the five
