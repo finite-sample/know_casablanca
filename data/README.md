@@ -29,7 +29,8 @@ intake extract described below uses the same pseudonymous identifiers.
 `docs/propositions.csv` lists every statement, whether it is true or false, the
 source for that key, and the statements dropped because they are not plainly
 true or false. `docs/mc_options.csv` maps each multiple-choice answer to
-correct, incorrect, or don't know. `docs/recode_ledger.csv` records every
+correct, incorrect, or don't know. An unanswered item is recorded separately
+as no answer. `docs/recode_ledger.csv` records every
 decision that differs from earlier analyses of these data.
 
 ## Reconstructed analyses

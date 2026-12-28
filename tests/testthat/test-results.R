@@ -58,3 +58,17 @@ test_that("partisan gaps run in the direction the congeniality coding predicts",
   expect_true(mean(gaps$estimate[gaps$congenial == "R"] > 0) > 0.75)
   expect_true(all(gaps$estimate[gaps$congenial == "D"] < 0))
 })
+
+test_that("July scoring uses the same count with two distinct denominators", {
+  states <- read_output("belief_states.csv") |>
+    dplyr::filter(study == "mturk_july", prop_id == "j_death", strict == "misinformation")
+  prev <- read_output("prevalence.csv") |>
+    dplyr::filter(study == "mturk_july", prop_id == "j_death", scoring == "strict")
+  expect_equal(states$count, 20)
+  expect_equal(prev$successes, states$count)
+  expect_equal(states$rated, 152)
+  expect_equal(prev$n, 267)
+  expect_equal(prev$skipped, 115 / 267)
+  expect_equal(states$share, 20 / 152)
+  expect_equal(prev$estimate, 20 / 267)
+})

@@ -29,7 +29,7 @@ scale_ratings <- function(frame, propositions) {
     dplyr::mutate(
       strict = belief_state(rating, truth),
       lenient = belief_state(rating, truth, lenient = TRUE),
-      # A skipped or "not applicable" rating is the scale's don't-know.
+      # A missing rating stays in the arm denominator without endorsing either endpoint.
       misinformed_strict = dplyr::coalesce(strict == "misinformation", FALSE),
       misinformed_lenient = dplyr::coalesce(lenient == "misinformation", FALSE),
       knows_strict = dplyr::coalesce(strict == "knowledge", FALSE)
@@ -71,7 +71,7 @@ mc_responses <- function(frame, mc_options) {
     dplyr::mutate(
       incorrect = outcome == "incorrect",
       correct = outcome == "correct",
-      dont_know = outcome %in% c("don't know", "no answer")
+      dont_know = outcome == "don't know"
     )
 }
 
