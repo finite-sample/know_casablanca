@@ -49,3 +49,11 @@ test_that("the released survey files carry no direct identifiers", {
     }
   }
 })
+
+test_that("unanswered items are distinct from explicit don't know responses", {
+  mc <- readRDS(prepared_data_file)$mc
+  expect_equal(sum(mc$outcome == "no answer"), 2)
+  expect_equal(sum(mc$dont_know), 1104)
+  expect_false(any(mc$dont_know[mc$outcome == "no answer"]))
+  expect_true(all(mc$dont_know[mc$outcome == "don't know"]))
+})
